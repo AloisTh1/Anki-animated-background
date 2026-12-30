@@ -2,6 +2,15 @@
 
 <!-- version list -->
 
+## v1.3.3 (2026-12-30)
+
+### Bug Fixes
+
+- Show GIFs from your own folder and keep playing after a broken video
+  ([#1](https://github.com/AloisTh1/Anki-animated-background/pull/1),
+  [`83a2945`](https://github.com/AloisTh1/Anki-animated-background/commit/83a29450bef3ffd99c887e8e55625a45f847c8b6))
+
+
 ## v1.3.2 (2026-04-13)
 
 ### Bug Fixes
