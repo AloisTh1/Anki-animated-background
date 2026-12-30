@@ -1,7 +1,7 @@
 # AnkiAnimatedBackground
 
 <p align="center">
-  <img src="assets/packaging/logo_normal.png" alt="AnkiAnimatedBackground logo" width="220" />
+  <img src="assets/packaging/logo_normal.png" alt="AnkiAnimatedBackground logo" width="420" />
 </p>
 
 <p align="center">
