@@ -2,6 +2,15 @@
 
 <!-- version list -->
 
+## v1.3.4 (2026-12-30)
+
+### Bug Fixes
+
+- Show the add-on's name in the logo and link to the right Patreon page
+  ([#2](https://github.com/AloisTh1/Anki-animated-background/pull/2),
+  [`dc56f26`](https://github.com/AloisTh1/Anki-animated-background/commit/dc56f26612169f08906e86166705a1f7c8985817))
+
+
 ## v1.3.3 (2026-12-30)
 
 ### Bug Fixes
