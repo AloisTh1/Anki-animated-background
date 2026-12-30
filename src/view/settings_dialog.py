@@ -55,7 +55,7 @@ PREVIEW_MAX_WIDTH = 480
 PREVIEW_MAX_HEIGHT = 270
 PREVIEW_MIN_WIDTH = 280
 PREVIEW_MIN_HEIGHT = 158
-HEADER_LOGO_MIN_WIDTH = 108
+HEADER_LOGO_MIN_WIDTH = 204
 HEADER_LOGO_MIN_HEIGHT = 108
 PREVIEW_STATUS_MIN_WIDTH = 220
 DEFAULT_DIALOG_WIDTH = 1120
@@ -72,7 +72,7 @@ PALETTE_PURPLE_DEEP = "#4d2bd1"
 PALETTE_AMBER = "#ffb347"
 SUPPORT_LINKS = [
     ("Website", "https://aloisthibert.dev/en/anki"),
-    ("Patreon", "https://www.patreon.com/home"),
+    ("Patreon", "https://www.patreon.com/c/alois_anki"),
     ("Buy Me a Coffee", "https://buymeacoffee.com/alois_devlp"),
     ("X / Twitter", "https://x.com/_eRay_y"),
     ("YouTube", "https://www.youtube.com/@Alois_dvlp"),

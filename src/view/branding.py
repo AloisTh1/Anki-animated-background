@@ -8,11 +8,11 @@ from aqt.qt import (
     QPainter,
     QPen,
     QPixmap,
-    QRect,
     Qt,
 )
 
 _LOGO_PATH = Path(__file__).resolve().parent / "assets" / "logo.png"
+_ICON_PATH = _LOGO_PATH.with_name("icon.png")
 
 
 def _create_fallback_brand_pixmap(theme_mode: str = "dark", size: int = 64) -> QPixmap:
@@ -40,29 +40,15 @@ def create_brand_pixmap(size: int = 64, theme_mode: str = "dark") -> QPixmap:
     if _LOGO_PATH.is_file():
         pixmap = QPixmap(str(_LOGO_PATH))
         if not pixmap.isNull():
-            return pixmap.scaled(
-                size,
-                size,
-                Qt.AspectRatioMode.KeepAspectRatio,
-                Qt.TransformationMode.SmoothTransformation,
-            )
+            return pixmap.scaledToHeight(size, Qt.TransformationMode.SmoothTransformation)
     return _create_fallback_brand_pixmap(theme_mode=theme_mode, size=size)
 
 
 def _create_square_brand_pixmap(size: int = 64, theme_mode: str = "dark") -> QPixmap:
-    if _LOGO_PATH.is_file():
-        pixmap = QPixmap(str(_LOGO_PATH))
+    if _ICON_PATH.is_file():
+        pixmap = QPixmap(str(_ICON_PATH))
         if not pixmap.isNull():
-            side = min(pixmap.width(), pixmap.height())
-            x_offset = max(0, (pixmap.width() - side) // 2)
-            y_offset = max(0, (pixmap.height() - side) // 2)
-            cropped = pixmap.copy(QRect(x_offset, y_offset, side, side))
-            return cropped.scaled(
-                size,
-                size,
-                Qt.AspectRatioMode.KeepAspectRatio,
-                Qt.TransformationMode.SmoothTransformation,
-            )
+            return pixmap.scaledToHeight(size, Qt.TransformationMode.SmoothTransformation)
     return _create_fallback_brand_pixmap(theme_mode=theme_mode, size=size)
 
 
