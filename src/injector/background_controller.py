@@ -96,8 +96,8 @@ class NativeVideoBackground(QObject):
             self._sync_geometry()
         return super().eventFilter(watched, event)
 
-    def has_error(self) -> bool:
-        return self._has_error
+    def has_error(self, media_path: Path) -> bool:
+        return self._has_error and self._source == media_path.resolve()
 
     def show_for(self, media_path: Path, media_config: dict[str, Any]) -> None:
         resolved = media_path.resolve()
@@ -282,7 +282,7 @@ class BackgroundController:
             return
 
         if media_path.suffix.lower() in VIDEO_EXTENSIONS:
-            if self.native_video and self.native_video.has_error():
+            if self.native_video and self.native_video.has_error(media_path):
                 self._deactivate_background()
                 return
             self._set_webview_transparency(True)

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import base64
 import html
+import mimetypes
 from pathlib import Path
 from typing import Any
 
@@ -70,7 +72,14 @@ class WebviewInjector:
             except ValueError:
                 pass
 
-        return QUrl.fromLocalFile(str(media_path)).toString()
+        if media_path.suffix.lower() in VIDEO_EXTENSIONS:
+            return QUrl.fromLocalFile(str(media_path)).toString()
+        # Anki's pages can't load file:// addresses.
+        try:
+            data = base64.b64encode(media_path.read_bytes()).decode()
+        except OSError:
+            return ""
+        return f"data:{mimetypes.guess_type(media_path.name)[0]};base64,{data}"
 
     def _build_css(self, media_config: dict[str, Any]) -> str:
         opacity = self._clamp_float(media_config.get("opacity", 0.35), 0.0, 1.0)

@@ -219,6 +219,8 @@ Run the current test suite with:
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
+On Linux, `sh tests/e2e.sh` drives the built package in a throwaway Anki, off screen, and checks what's displayed. It needs Anki, uv and ffmpeg.
+
 ## Notes And Limitations
 
 - Desktop only.

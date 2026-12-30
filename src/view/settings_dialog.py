@@ -55,7 +55,7 @@ PREVIEW_MAX_WIDTH = 480
 PREVIEW_MAX_HEIGHT = 270
 PREVIEW_MIN_WIDTH = 280
 PREVIEW_MIN_HEIGHT = 158
-HEADER_LOGO_MIN_WIDTH = 260
+HEADER_LOGO_MIN_WIDTH = 108
 HEADER_LOGO_MIN_HEIGHT = 108
 PREVIEW_STATUS_MIN_WIDTH = 220
 DEFAULT_DIALOG_WIDTH = 1120
@@ -273,7 +273,7 @@ class SettingsDialog(QDialog):
         self.header_logo.setObjectName("dialogLogo")
         self.header_logo.setMinimumSize(HEADER_LOGO_MIN_WIDTH, HEADER_LOGO_MIN_HEIGHT)
         self.header_logo.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.MinimumExpanding)
-        self.header_logo.setPixmap(create_brand_pixmap(size=240, theme_mode=self._theme_mode))
+        self.header_logo.setPixmap(create_brand_pixmap(size=HEADER_LOGO_MIN_HEIGHT, theme_mode=self._theme_mode))
         self.header_logo.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
 
         controls_column = QWidget(header)
@@ -933,7 +933,7 @@ class SettingsDialog(QDialog):
     def _on_theme_changed(self, _index: int) -> None:
         self._theme_mode = str(self.theme_selector.currentData() or "dark")
         self.setWindowIcon(create_brand_icon(self._theme_mode))
-        self.header_logo.setPixmap(create_brand_pixmap(size=360, theme_mode=self._theme_mode))
+        self.header_logo.setPixmap(create_brand_pixmap(size=HEADER_LOGO_MIN_HEIGHT, theme_mode=self._theme_mode))
         self._apply_site_palette()
         self._apply_live_update()
 
@@ -1088,7 +1088,7 @@ class SettingsDialog(QDialog):
             widget.blockSignals(False)
 
         self.setWindowIcon(create_brand_icon(self._theme_mode))
-        self.header_logo.setPixmap(create_brand_pixmap(size=360, theme_mode=self._theme_mode))
+        self.header_logo.setPixmap(create_brand_pixmap(size=HEADER_LOGO_MIN_HEIGHT, theme_mode=self._theme_mode))
         self._apply_site_palette()
         self._update_trim_slider_window()
         self._commit_safe_state()
