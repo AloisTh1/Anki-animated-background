@@ -2,6 +2,15 @@
 
 <!-- version list -->
 
+## v1.3.5 (2026-12-30)
+
+### Bug Fixes
+
+- Outline the logo's letters in white so they stand out on dark backgrounds
+  ([#3](https://github.com/AloisTh1/Anki-animated-background/pull/3),
+  [`78c0100`](https://github.com/AloisTh1/Anki-animated-background/commit/78c0100c7ac323baabf24a86ddf496c2caf65f17))
+
+
 ## v1.3.4 (2026-12-30)
 
 ### Bug Fixes
