@@ -10,7 +10,7 @@ import traceback
 from pathlib import Path
 
 from aqt import gui_hooks, mw
-from aqt.qt import QApplication, QFileDialog, QMessageBox, QPushButton, QTimer
+from aqt.qt import QApplication, QDialog, QFileDialog, QMenu, QMessageBox, QPushButton, QTextBrowser, QTimer
 
 OUT = os.environ["BG_OUT"]
 MEDIA = os.environ["BG_MEDIA"]
@@ -109,6 +109,13 @@ def settings():
 
     # Every included background plays on the deck list, before anything is saved.
     d = yield from open_settings()
+    d.news_button.click()
+    news = next(w for w in d.findChildren(QDialog) if w.isVisible())
+    assert "Show GIFs from your own folder" in news.findChild(QTextBrowser).toPlainText()
+    yield from pause(0.3)
+    d.grab().save(f"{os.environ['BG_OUT']}/settings.png")
+    news.grab().save(f"{os.environ['BG_OUT']}/news.png")
+    news.close()
     included = [d.media_selector.itemText(i) for i in range(1, d.media_selector.count())]
     assert len(included) == 4, included
     for name in included:
@@ -226,6 +233,11 @@ def settings():
     assert 0.35 < speeds[50] < 0.65 and 1.6 < speeds[200] < 2.4, speeds
     reset_button(d.playback_rate_slider).click()
     assert d.playback_rate_slider.value() == 100
+
+    menu = QMenu(mw.web)
+    menu.addAction("Entry")
+    menu.resize(menu.sizeHint())
+    assert menu.grab().toImage().pixelColor(menu.width() - 6, 6).alpha() == 255, "see-through right-click menu"
 
     assert player.audioOutput().isMuted(), "muted by default"
     d.muted_checkbox.click()

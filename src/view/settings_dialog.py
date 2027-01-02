@@ -45,6 +45,7 @@ from aqt.utils import showInfo, showWarning
 from PyQt6.QtMultimedia import QAudioOutput, QMediaPlayer
 from PyQt6.QtMultimediaWidgets import QGraphicsVideoItem
 
+from ..common.news import show_news
 from ..config.config_manager import DEFAULT_CONFIG, ConfigManager
 from .branding import create_brand_icon, create_brand_pixmap
 
@@ -210,6 +211,13 @@ class SettingsDialog(QDialog):
         actions_layout = QHBoxLayout(actions_row)
         actions_layout.setContentsMargins(0, 0, 0, 0)
         actions_layout.setSpacing(14)
+        self.news_button = QPushButton("What's New", actions_row)
+        changelog = Path(__file__).parents[2] / "CHANGELOG.md"
+        qconnect(
+            self.news_button.clicked,
+            lambda: show_news(self, "Animated Background", changelog.read_text(encoding="utf-8")),
+        )
+        actions_layout.addWidget(self.news_button)
         actions_layout.addStretch(1)
         self.reset_addon_button = QPushButton("Reset", actions_row)
         self.save_settings_button = QPushButton("Save Settings", actions_row)

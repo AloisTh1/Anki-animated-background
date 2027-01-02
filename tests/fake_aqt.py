@@ -32,6 +32,7 @@ from PyQt6.QtWidgets import (
     QSizePolicy,
     QSlider,
     QStackedWidget,
+    QTextBrowser,
     QVBoxLayout,
     QWidget,
 )
@@ -89,6 +90,7 @@ def install_fake_aqt() -> None:
     qt_module.QStackedWidget = QStackedWidget
     qt_module.Qt = Qt
     qt_module.QUrl = QUrl
+    qt_module.QTextBrowser = QTextBrowser
     qt_module.QVBoxLayout = QVBoxLayout
     qt_module.QWidget = QWidget
 
@@ -98,6 +100,11 @@ def install_fake_aqt() -> None:
     utils_module.showWarning = lambda *args, **kwargs: None
     utils_module.showCritical = lambda *args, **kwargs: None
 
+    aqt_module.colors = types.ModuleType("aqt.colors")
+    theme_module = types.ModuleType("aqt.theme")
+    theme_module.theme_manager = None
+
     sys.modules["aqt"] = aqt_module
+    sys.modules["aqt.theme"] = theme_module
     sys.modules["aqt.qt"] = qt_module
     sys.modules["aqt.utils"] = utils_module

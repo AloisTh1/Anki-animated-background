@@ -397,7 +397,8 @@ class BackgroundController:
         background = QColor(0, 0, 0, 0) if transparent else theme_manager.qcolor(colors.CANVAS)
         self.main_webview.page().setBackgroundColor(background)
         self.main_webview.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, transparent)
-        self.main_webview.setStyleSheet("background: transparent;" if transparent else "")
+        # The selector keeps the right-click menu, a child of the webview, from turning transparent (black on screen).
+        self.main_webview.setStyleSheet("QWebEngineView { background: transparent; }" if transparent else "")
 
     def _target_enabled(self, target: str) -> bool:
         if not bool(self.config.data.get("enabled", False)):
