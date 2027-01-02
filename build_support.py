@@ -15,7 +15,7 @@ DEFAULT_LOGO_FILENAME = "logo_normal.png"
 TARGET_LOGO_PATH_IN_SRC = os.path.join(SRC_DIR, "view", "assets", "logo.png")
 PYPROJECT_FILENAME = "pyproject.toml"
 UTILS_FILE_PATH_IN_SRC = os.path.join(SRC_DIR, "common", "utils.py")
-FILES_TO_INCLUDE_IN_ROOT = ["LICENSE", "README.md", "CHANGELOG.md"]
+FILES_TO_INCLUDE_IN_ROOT = ["LICENSE", "README.md", "CHANGELOG.md", "update.py"]
 MANIFEST = {
     "name": "AnkiAnimatedBackground",
     "author": "Alois Thibert",

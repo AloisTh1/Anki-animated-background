@@ -2,6 +2,7 @@ from aqt import gui_hooks, mw, qconnect
 from aqt.webview import AnkiWebView
 from aqt.qt import QAction, QApplication
 
+from . import update
 from .src.common.constants import ADDON_CONSTANTS
 from .src.common.utils import ensure_main_window
 from .src.config.config_manager import ConfigManager
@@ -110,3 +111,7 @@ class AnimatedBackgroundAddon:
 
 
 addon = AnimatedBackgroundAddon()
+if mw:
+    gui_hooks.profile_did_open.append(
+        lambda: update.check("Animated Background", mw.addonManager.addonFromModule(__name__), "Anki-animated-background")
+    )
