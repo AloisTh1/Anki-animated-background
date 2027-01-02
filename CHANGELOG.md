@@ -2,6 +2,15 @@
 
 <!-- version list -->
 
+## v1.3.6 (2027-01-02)
+
+### Bug Fixes
+
+- Show the right-click menu on a normal background instead of black, and add What's New
+  ([#4](https://github.com/AloisTh1/Anki-animated-background/pull/4),
+  [`806f8db`](https://github.com/AloisTh1/Anki-animated-background/commit/806f8db08bc07d9a4202b1ed0e7716969742e3cc))
+
+
 ## v1.3.5 (2026-12-30)
 
 ### Bug Fixes
