@@ -2,6 +2,15 @@
 
 <!-- version list -->
 
+## v1.4.0 (2027-01-02)
+
+### Features
+
+- Offer new versions from GitHub when Anki starts
+  ([#5](https://github.com/AloisTh1/Anki-animated-background/pull/5),
+  [`92f18d1`](https://github.com/AloisTh1/Anki-animated-background/commit/92f18d1cb3116ee6ac58f823decbce67e03fa77c))
+
+
 ## v1.3.6 (2027-01-02)
 
 ### Bug Fixes
